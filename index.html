@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vela Scribe — Bot-Free AI Meeting Recorder &amp; Minutes (BYOK)</title>
+    <meta
+      name="description"
+      content="Record Google Meet, Teams, Zoom, and Webex without joining bots. Local audio storage, BYOK AI meeting minutes, interactive [MM:SS] playback, and zero telemetry."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --badge-bg: #eff6ff;
+        --badge-text: #1d4ed8;
+        --promo-bg: #dcfce7;
+        --promo-text: #166534;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 18px;
+        font-size: 0.95rem;
+      }
+      nav a:hover { color: var(--text); }
+      .hero {
+        padding: 48px 0 36px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        line-height: 1.2;
+        margin: 0 0 16px;
+      }
+      .hero p {
+        max-width: 680px;
+        margin: 0 auto 28px;
+        color: var(--muted);
+        font-size: 1.06rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.98rem;
+        border: 1px solid transparent;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .btn-secondary:hover { border-color: #94a3b8; }
+      .promo-banner {
+        display: inline-block;
+        margin-top: 14px;
+        background: var(--promo-bg);
+        color: var(--promo-text);
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+        margin: 36px 0;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.08rem;
+      }
+      .card p, .card li {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin: 28px 0 40px;
+      }
+      .card.featured {
+        border-color: var(--accent);
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+      }
+      .price-tag {
+        font-size: 1.9rem;
+        font-weight: 700;
+        margin: 8px 0 12px;
+      }
+      .price-tag span {
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .card ul {
+        padding-left: 18px;
+        margin: 0 0 18px;
+      }
+      .card li { margin-bottom: 6px; }
+      .faq {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        margin-top: 24px;
+      }
+      .faq h2 { margin-top: 0; }
+      .faq h4 { margin: 16px 0 4px; }
+      .faq p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer a { color: var(--accent); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="./index.html">Vela Scribe</a>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="pill">Bot-Free Capture &middot; Local-First Audio &middot; BYOK AI &middot; Zero Telemetry</div>
+        <h1>Private AI Meeting Minutes Without Awkward Joining Bots</h1>
+        <p>
+          Vela Scribe is a Chrome extension built by Vela Micro-Studio. Capture tab and microphone
+          audio directly on your device, generate structured Minutes of Meeting (MoM) with your own
+          AI API key, and click any <code>[MM:SS]</code> timestamp to jump straight to that moment.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_ULaaCUqsUVOJBTNBxHeIxWOw6rop83ETybTnh4bT6mF"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Pro Monthly ($7/mo)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://buy.polar.sh/polar_cl_pRwOUmfKq3qsTtJ1wZfkpxodweGA4VzBLHbLR36ZSOM"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Pro Lifetime ($49 once)
+          </a>
+        </div>
+        <div class="promo-banner">Launch offer: Use code SCRIBE10 at checkout for $39 Lifetime (limited to 50 seats)</div>
+      </section>
+
+      <section id="features" class="grid">
+        <div class="card">
+          <h3>Zero-Bot Browser Capture</h3>
+          <p>
+            Records tab audio + your microphone locally in Chrome with crash-safe chunked storage.
+            Works on Google Meet, Microsoft Teams, Zoom Web, and Cisco Webex without inviting any bot.
+          </p>
+        </div>
+        <div class="card">
+          <h3>BYOK Direct-to-AI Privacy</h3>
+          <p>
+            Bring your own Gemini, OpenAI, Groq, OpenRouter, Mistral, or custom HTTPS API key.
+            Audio and transcripts go straight from your browser to your chosen AI provider—never to Vela servers.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Interactive [MM:SS] &amp; Copilot</h3>
+          <p>
+            Click any timestamp in your minutes to replay the exact audio segment, ask follow-up
+            questions with AI Meeting Copilot, and export to Markdown, HTML/PDF, Google Docs, or Team Webhooks.
+          </p>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <div class="pricing">
+          <div class="card">
+            <h3>Free</h3>
+            <div class="price-tag">$0 <span>forever</span></div>
+            <ul>
+              <li>Unlimited bot-free local recording &amp; audio download</li>
+              <li>BYOK with Google Gemini or OpenAI (1 key per provider)</li>
+              <li>Standard Meeting Minutes template + multi-language output</li>
+              <li>Interactive <code>[MM:SS]</code> click-to-seek audio playback</li>
+              <li>Copy Markdown &amp; export <code>.md</code> / <code>.txt</code></li>
+              <li>Last 5 recordings saved in local history</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pro Monthly</h3>
+            <div class="price-tag">$7 <span>/ month</span></div>
+            <ul>
+              <li>All 6 AI providers: Groq, OpenRouter, Mistral &amp; Custom HTTPS API</li>
+              <li>Groq Hybrid Turbo STT (~10s transcription + any LLM)</li>
+              <li>Pro templates (Standup, Client, Interview) &amp; Custom Prompt</li>
+              <li>AI Meeting Copilot for follow-up Q&amp;A &amp; draft emails</li>
+              <li>HTML / Rich Text / Google Docs copy &amp; Team Chat Webhooks</li>
+              <li>Local audio file upload &amp; up to 50 recordings in history</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_ULaaCUqsUVOJBTNBxHeIxWOw6rop83ETybTnh4bT6mF"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Subscribe ($7/mo)
+            </a>
+          </div>
+          <div class="card featured">
+            <h3>Pro Lifetime</h3>
+            <div class="price-tag">$49 <span>one-time ($39 with SCRIBE10)</span></div>
+            <ul>
+              <li>Every Pro feature unlocked forever</li>
+              <li>No recurring monthly subscription fees</li>
+              <li>All v1.x updates included</li>
+              <li>7-day offline license grace period</li>
+              <li>14-day no-questions-asked refund guarantee</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_pRwOUmfKq3qsTtJ1wZfkpxodweGA4VzBLHbLR36ZSOM"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buy Lifetime ($49)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <h4>Does Vela Scribe upload my recordings to Vela servers?</h4>
+        <p>
+          No. Vela Scribe has zero backend servers and zero telemetry. All audio recordings, notes,
+          and API keys remain in your browser's local storage. Audio or transcripts are only sent
+          directly to the AI provider you select when you explicitly click "Generate AI Minutes".
+        </p>
+        <h4>How do I activate Pro after purchasing?</h4>
+        <p>
+          Immediately after checkout on Polar.sh, you will receive a License Key via email.
+          Open the Vela Scribe workspace (gear icon), scroll to Section 5 (Plan &amp; Pro License),
+          paste your key, and click Activate.
+        </p>
+        <h4>What is your refund policy?</h4>
+        <p>
+          We offer a 14-day, no-questions-asked refund policy on both Monthly and Lifetime plans.
+          Email us at <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a> with your
+          order email and we will process your refund within 24 hours.
+        </p>
+        <h4>How do I cancel a monthly subscription?</h4>
+        <p>
+          Cancel anytime in one click from your Polar.sh customer portal receipt link, or email
+          <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a> for immediate assistance.
+        </p>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 Vela Micro-Studio</span>
+        <span>
+          Support: <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a>
+          &middot;
+          <a href="./privacy.html">Privacy Policy</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

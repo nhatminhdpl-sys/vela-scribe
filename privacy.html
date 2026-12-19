@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Vela Scribe</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 36px 20px 64px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+      }
+      h1 { margin-top: 0; font-size: 1.8rem; }
+      h2 { margin-top: 24px; font-size: 1.15rem; }
+      p, li { color: var(--muted); }
+      li { margin-bottom: 6px; }
+      code {
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .back { display: inline-block; margin-bottom: 16px; font-size: 0.95rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="./index.html">&larr; Back to Vela Scribe</a>
+      <main class="card">
+        <h1>Privacy Policy — Vela Scribe</h1>
+        <p><strong>Effective date:</strong> December 19, 2026 &middot; <strong>Publisher:</strong> Vela Micro-Studio</p>
+
+        <h2>1. Zero Telemetry &amp; Zero Vela Backend Storage</h2>
+        <p>
+          Vela Scribe is a local-first Chrome extension built with a zero-server architecture.
+          All meeting audio recordings, transcripts, generated minutes, quick notes, and API keys
+          are stored exclusively on your device inside Chrome's local IndexedDB and
+          <code>chrome.storage.local</code>.
+        </p>
+        <p>
+          Vela Micro-Studio does <strong>not</strong> operate any backend server that receives,
+          stores, or processes your meeting recordings, transcripts, minutes, or API keys. The
+          extension contains zero analytics scripts, zero advertising SDKs, and zero telemetry.
+        </p>
+
+        <h2>2. Chrome Permissions Explained</h2>
+        <ul>
+          <li><strong><code>tabCapture</code></strong>: Captures audio from the active meeting tab only after you confirm recording consent and click Start.</li>
+          <li><strong><code>offscreen</code></strong>: Hosts an invisible local offscreen document solely to mix tab audio and your microphone via Web Audio API and persist chunks safely to local IndexedDB.</li>
+          <li><strong><code>activeTab</code></strong>: Reads the active tab's title and URL when you start recording so your local recording is labeled accurately.</li>
+          <li><strong><code>storage</code></strong>: Saves your local preferences, consent choice, BYOK API keys, and optional Pro license validation cache in <code>chrome.storage.local</code>.</li>
+          <li><strong><code>scripting</code></strong>: Used strictly on supported meeting domains (Google Meet, Microsoft Teams, Zoom Web, Cisco Webex) and <strong>only</strong> when you explicitly opt in to optional participant name scanning.</li>
+          <li>
+            <strong>Official HTTPS <code>host_permissions</code></strong>: Scoped strictly to official HTTPS AI provider endpoints
+            (<code>generativelanguage.googleapis.com</code>, <code>api.openai.com</code>, <code>api.groq.com</code>,
+            <code>openrouter.ai</code>, <code>api.mistral.ai</code>) and <code>api.polar.sh</code> for optional Pro license verification.
+          </li>
+          <li>
+            <strong><code>optional_host_permissions</code> (<code>https://*/*</code>)</strong>: Requested at runtime via Chrome's permission prompt
+            only if a Pro user configures a custom HTTPS OpenAI-compatible AI endpoint or sends a summary to a custom HTTPS Team Chat Webhook.
+          </li>
+        </ul>
+
+        <h2>3. Direct-to-AI Data Transmission (BYOK)</h2>
+        <p>
+          When you click <strong>Generate AI Minutes</strong> or ask a question in <strong>AI Meeting Copilot</strong>,
+          your browser sends the meeting audio or transcript directly over HTTPS to the AI provider
+          you selected, authenticated with your own API key. Vela Micro-Studio never proxies or sees
+          this data.
+        </p>
+        <p>
+          <strong>Important notice on AI provider policies:</strong> Some free-tier AI APIs may log
+          or use submitted prompts and audio to train or improve their models. Please review your
+          chosen AI provider's privacy and data-retention terms before processing confidential meetings.
+        </p>
+
+        <h2>4. Opt-In Participant Name Scanning</h2>
+        <p>
+          Participant name scanning is <strong>disabled by default</strong>. If you explicitly check
+          <em>"Scan participant names from meeting page (optional)"</em> in the popup, the content script
+          reads visible attendee names from the active Google Meet, Microsoft Teams, Zoom Web, or
+          Cisco Webex page locally to pre-fill your meeting context notes. No page content is ever
+          sent to Vela Micro-Studio.
+        </p>
+
+        <h2>5. User Responsibility for Recording Consent</h2>
+        <p>
+          Recording laws vary by jurisdiction (including two-party and all-party consent laws).
+          Before starting capture, Vela Scribe requires you to confirm that you have informed
+          meeting participants that the session is being recorded. You are solely responsible for
+          obtaining any required legal consent from all participants prior to recording.
+        </p>
+
+        <h2>6. Optional Pro License Verification (Polar.sh)</h2>
+        <p>
+          If you upgrade to Vela Scribe Pro and enter a License Key, the extension sends
+          <strong>only your License Key and public product/organization identifiers</strong> over HTTPS to
+          our Merchant of Record, <strong>Polar.sh</strong> (<code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>),
+          to verify license status. The result is cached locally for up to 7 days. Never accessed for
+          Free users; zero meeting audio, transcripts, or browsing data is ever included. Payment
+          processing and invoicing are handled by Polar.sh under their privacy policy.
+        </p>
+
+        <h2>7. Data Retention &amp; Deletion</h2>
+        <p>
+          You have full control over your local data. Free users retain up to the 5 most recent
+          recordings locally (up to 50 for Pro); older recordings are automatically pruned locally.
+          You may delete any individual recording and its associated minutes at any time inside the
+          extension, or erase all local data by uninstalling Vela Scribe.
+        </p>
+
+        <h2>8. Contact &amp; Support</h2>
+        <p>
+          For privacy questions, support, or refund requests, contact Vela Micro-Studio at
+          <a href="mailto:nhatminh.dpl@gmail.com">nhatminh.dpl@gmail.com</a>.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>
